@@ -12,7 +12,7 @@ const {
   pasteRows, restoreCall, moveCall, importCall, pasteCall,
 } = useHolidays()
 
-const bwhLists = computed(() => [
+const decidedLists = computed(() => [
   { label: 'Final', status: 'Final', holidays: withStatus('Final') },
   { label: 'Optional', status: 'Final Optional', holidays: withStatus('Final Optional') },
 ])
@@ -37,8 +37,8 @@ function confirmClear() {
   })
 }
 
-// The server picks the BWH list that matches the govt list of each holiday.
-const toBwh = { label: 'Add to BWH', icon: 'lucide-check', status: 'BWH' }
+// The server picks the decided list that matches the govt list of each holiday.
+const toDecided = { label: 'Add to decided', icon: 'lucide-check', status: 'Decided' }
 const toFinal = { label: 'Make final', icon: 'lucide-arrow-up', status: 'Final' }
 const toOptional = { label: 'Make optional', icon: 'lucide-arrow-down', status: 'Final Optional' }
 const toTrash = { label: 'Not needed', icon: 'lucide-trash-2', status: 'Trash' }
@@ -65,7 +65,7 @@ const sourceColumns = [
         :key="column.source"
         :title="column.title"
         :holidays="undecided(column.source)"
-        :actions="[toBwh, toTrash]"
+        :actions="[toDecided, toTrash]"
         :loading="!holidays.isFinished"
         :busy="moveCall.loading"
         empty-text="Nothing left to decide. Paste rows from Excel, or import a CSV or XLSX file with the columns Date and Holiday Name."
@@ -98,23 +98,23 @@ const sourceColumns = [
       </HolidayColumn>
 
       <HolidayColumn
-        title="BWH Holidays"
+        title="Decided Holidays"
         :holidays="withStatus('Final', 'Final Optional')"
         :actions="[toFinal, toOptional, moveBack, toTrash]"
         :loading="!holidays.isFinished"
         :busy="moveCall.loading"
         show-source
-        :groups="bwhLists"
-        empty-text="Holidays you add to BWH show here."
+        :groups="decidedLists"
+        empty-text="Holidays you add to decided show here."
         @move="move"
-        @drop-holidays="(names) => move(names, 'BWH')"
+        @drop-holidays="(names) => move(names, 'Decided')"
       >
         <template #groupAction="{ group }">
           <Button
             size="xs"
             icon-left="lucide-download"
             label="Download"
-            :aria-label="`Download BWH ${group.label} holidays`"
+            :aria-label="`Download decided ${group.label} holidays`"
             :disabled="!group.holidays.length"
             @click="download(group.status)"
           />
@@ -124,7 +124,7 @@ const sourceColumns = [
       <HolidayColumn
         title="Not Needed"
         :holidays="withStatus('Trash')"
-        :actions="[moveBack, toBwh]"
+        :actions="[moveBack, toDecided]"
         :loading="!holidays.isFinished"
         :busy="moveCall.loading"
         :groups="notNeededBySource"

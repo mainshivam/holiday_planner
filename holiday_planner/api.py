@@ -9,8 +9,8 @@ from frappe.core.doctype.deleted_document.deleted_document import restore
 
 from holiday_planner.importer import HolidayImporter, read_file, read_pasted
 
-# The BWH list that a holiday joins when the user does not choose one.
-BWH_LISTS = {"Govt": "Final", "Optional": "Final Optional"}
+# The decided list that a holiday joins when the user does not choose one.
+DECIDED_LISTS = {"Govt": "Final", "Optional": "Final Optional"}
 
 
 @frappe.whitelist(methods=["GET"])
@@ -26,13 +26,13 @@ def get_holidays() -> list[dict]:
 @frappe.whitelist(methods=["POST"])
 def move_holidays(
 	names: list[str],
-	status: Literal["Undecided", "BWH", "Final", "Final Optional", "Trash"],
+	status: Literal["Undecided", "Decided", "Final", "Final Optional", "Trash"],
 	source: Literal["Govt", "Optional"] | None = None,
 ) -> None:
 	"""Without a source, each holiday keeps the tag of the govt list it came from."""
 	for name in names:
 		holiday = frappe.get_doc("Govt Holiday", name)
-		holiday.status = BWH_LISTS[holiday.source] if status == "BWH" else status
+		holiday.status = DECIDED_LISTS[holiday.source] if status == "Decided" else status
 		holiday.source = source or holiday.source
 		holiday.save()
 

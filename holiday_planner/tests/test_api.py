@@ -100,11 +100,11 @@ class TestHolidayPlanner(IntegrationTestCase):
 			["Date,Description", "2027-01-15,Guru Gobind Singh's Birthday / Pongal"],
 		)
 
-	def test_holidays_swap_bwh_lists_and_keep_their_tag(self):
+	def test_holidays_swap_decided_lists_and_keep_their_tag(self):
 		self.import_csv("2027-10-29,Diwali\n")
 		self.import_csv("2027-01-01,New Year\n", "Optional")
 		names = {row.holiday_name: row.name for row in get_holidays()}
-		move_holidays(list(names.values()), "BWH")
+		move_holidays(list(names.values()), "Decided")
 		move_holidays([names["Diwali"]], "Final Optional")
 		move_holidays([names["New Year"]], "Final")
 
@@ -116,7 +116,7 @@ class TestHolidayPlanner(IntegrationTestCase):
 	def test_final_downloads_are_split_by_source(self):
 		self.import_csv("2027-10-29,Diwali\n")
 		self.import_csv("2027-08-31,Pola\n", "Optional")
-		move_holidays([row.name for row in get_holidays()], "BWH")
+		move_holidays([row.name for row in get_holidays()], "Decided")
 		for board, expected in (("Final", "2027-10-29,Diwali"), ("Final Optional", "2027-08-31,Pola")):
 			download_holidays(board)
 			self.assertEqual(
