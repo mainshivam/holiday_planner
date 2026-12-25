@@ -1,0 +1,29 @@
+{
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-12-25 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["holiday_date", "holiday_name", "column_break_main", "source", "status"],
+ "fields": [
+  {"fieldname": "holiday_date", "fieldtype": "Date", "in_list_view": 1, "label": "Date", "reqd": 1},
+  {"fieldname": "holiday_name", "fieldtype": "Data", "in_list_view": 1, "label": "Holiday Name", "reqd": 1},
+  {"fieldname": "column_break_main", "fieldtype": "Column Break"},
+  {"fieldname": "source", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Source", "options": "Govt\nOptional", "reqd": 1},
+  {"default": "Undecided", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Status", "options": "Undecided\nFinal\nFinal Optional\nTrash", "reqd": 1}
+ ],
+ "links": [],
+ "modified": "2026-12-25 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Holiday Planner",
+ "name": "Govt Holiday",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {"create": 1, "delete": 1, "export": 1, "read": 1, "report": 1, "role": "System Manager", "write": 1}
+ ],
+ "sort_field": "holiday_date",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "holiday_name"
+}
